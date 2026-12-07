@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TIC TAC TOE – Ultimate Gaming App for Web and Mobile. Classic Ivory, Oxford Navy & Champagne Gold design." />
+  <title>TIC TAC TOE – Ultimate Gaming App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rubik:wght@600;700;800&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splash-intro" class="splash-overlay" role="dialog" aria-modal="true" aria-label="NAMM GAME startup introduction">
+    <div class="splash-ring-outer" aria-hidden="true"></div>
+    <div class="splash-ring-inner" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <div class="splash-orbit" aria-hidden="true"></div>
+        <img src="logo.png" alt="NAMM GAME logo" class="splash-logo-img" />
+      </div>
+      <h2 class="splash-tagline">NAMM GAME</h2>
+      <p class="splash-sub">TIC TAC TOE · Classic Strategy Arena</p>
+      <div class="splash-progress-track" aria-hidden="true">
+        <div class="splash-progress-bar"></div>
+      </div>
+      <button type="button" id="btn-skip-splash" class="splash-skip-btn">Skip Intro</button>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="decor-ring-top"></div>
+    <div class="decor-ring-bottom"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="brand-home-trigger" role="button" tabindex="0" aria-label="Go to Home Screen">
+        <div class="logo-badge">
+          <img src="logo.png" alt="NAMM GAME logo" class="logo-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">TIC TAC TOE</span>
+          <span class="brand-subtitle">Challenge Your Friends!</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Main Navigation">
+        <button type="button" class="nav-pill active" data-nav="home" id="nav-home">Home</button>
+        <button type="button" class="nav-pill" data-nav="game" id="nav-game">Play</button>
+        <button type="button" class="nav-pill" id="nav-settings-btn">Settings</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-sound-toggle" aria-label="Toggle Sound" title="Mute / Unmute Sound">
+          <svg id="icon-sound-on" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="icon-sound-off" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Toggle Light/Dark Theme" title="Toggle Light / Dark Theme">
+          <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="view-home" class="view-section active">
+      <section class="hero-card card">
+        <div class="hero-content">
+          <p class="hero-kicker">Classic Strategy Arena · Web &amp; Mobile Edition</p>
+          <h1>TIC TAC TOE <span class="gold-text">Challenge Your Friends</span></h1>
+          <p class="hero-desc">
+            Test your tactics against an adaptive Computer AI across three difficulty tiers or enjoy classic head-to-head play with custom profiles, live scoreboards, sound effects, and match history.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-start-game">Start Game</button>
+            <button type="button" class="btn btn-outline btn-lg" id="btn-home-settings">Customize Players</button>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-hidden="true">
+          <div class="mini-board-preview">
+            <div class="mini-cell x-mark">X</div>
+            <div class="mini-cell o-mark">O</div>
+            <div class="mini-cell x-mark">X</div>
+            <div class="mini-cell o-mark">O</div>
+            <div class="mini-cell x-mark win-mini">X</div>
+            <div class="mini-cell"></div>
+            <div class="mini-cell"></div>
+            <div class="mini-cell o-mark">O</div>
+            <div class="mini-cell x-mark win-mini">X</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-grid">
+        <article class="card mode-card" id="card-single-player">
+          <div class="mode-header">
+            <div class="mode-icon mode-icon-ai">AI</div>
+            <div>
+              <h2>Single Player</h2>
+              <p class="muted">Player vs Computer AI</p>
+            </div>
+          </div>
+          <p class="mode-body">Challenge RoboMind AI. Pick Easy, Medium, or unbeatable Hard difficulty and play as X or O.</p>
+
+          <div class="difficulty-group" role="group" aria-label="AI Difficulty">
+            <button type="button" class="diff-pill" data-diff="easy">Easy</button>
+            <button type="button" class="diff-pill active" data-diff="medium">Medium</button>
+            <button type="button" class="diff-pill" data-diff="hard">Hard</button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btn-play-single">Play vs Computer</button>
+        </article>
+
+        <article class="card mode-card" id="card-two-player">
+          <div class="mode-header">
+            <div class="mode-icon mode-icon-pvp">2P</div>
+            <div>
+              <h2>Two Player</h2>
+              <p class="muted">Local Pass &amp; Play</p>
+            </div>
+          </div>
+          <p class="mode-body">Play head-to-head with a friend on the same screen. Custom names, alternating turns, and live win tracking included.</p>
+
+          <div class="player-preview-pills">
+            <span class="text-x font-bold" id="home-p1-badge">X: Player 1</span>
+            <span class="vs-text">vs</span>
+            <span class="text-o font-bold" id="home-p2-badge">O: Player 2</span>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-block" id="btn-play-two">Play Two Player</button>
+        </article>
+      </section>
+
+      <section class="info-grid">
+        <article class="card info-card">
+          <h3>Game Instructions</h3>
+          <ul class="instruction-list">
+            <li>Players take turns placing <strong class="text-x">X (Navy)</strong> and <strong class="text-o">O (Champagne Gold)</strong> inside the 3×3 grid.</li>
+            <li><strong>Player X</strong> always makes the opening move of each round.</li>
+            <li>Align <strong>3 marks</strong> horizontally, vertically, or diagonally to win.</li>
+            <li>If all 9 squares fill without a winner, the round ends in a <strong>Draw</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card info-card">
+          <h3>About the Game</h3>
+          <p class="about-text">
+            <strong>TIC TAC TOE – Ultimate Gaming App</strong> blends timeless tabletop elegance with cross-platform gameplay across Desktop, Mobile Browsers, and Android via React Native &amp; Expo.
+          </p>
+          <div class="about-actions">
+            <button type="button" class="btn btn-soft" id="btn-about-settings">Open Settings</button>
+            <button type="button" class="btn btn-soft" id="btn-about-history">Match History (<span id="home-history-count">0</span>)</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <main id="view-game" class="view-section">
+      <div class="arena-layout">
+        <aside class="arena-sidebar">
+          <section class="card status-card">
+            <div class="status-top-row">
+              <span class="muted" id="arena-mode-badge">Single Player · Medium</span>
+              <span class="muted" id="total-games-badge">Games: 0</span>
+            </div>
+
+            <div class="turn-banner" id="turn-banner" aria-live="polite">
+              <span id="turn-text">Player X's Turn</span>
+            </div>
+
+            <div class="scoreboard-grid">
+              <div class="score-tile score-x active-turn" id="score-card-x">
+                <div class="avatar avatar-x" id="avatar-x">P1</div>
+                <span class="score-name" id="label-player-x">Player 1</span>
+                <span class="score-symbol text-x">X</span>
+                <span class="score-value" id="score-x">0</span>
+              </div>
+
+              <div class="score-tile score-draw" id="score-card-draw">
+                <div class="avatar avatar-draw">VS</div>
+                <span class="score-name">Draws</span>
+                <span class="score-symbol muted">—</span>
+                <span class="score-value" id="score-draw">0</span>
+              </div>
+
+              <div class="score-tile score-o" id="score-card-o">
+                <div class="avatar avatar-o" id="avatar-o">AI</div>
+                <span class="score-name" id="label-player-o">RoboMind AI</span>
+                <span class="score-symbol text-o">O</span>
+                <span class="score-value" id="score-o">0</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card">
+            <h3>Game Controls</h3>
+            <div class="controls-stack">
+              <button type="button" class="btn btn-primary btn-block" id="btn-new-game">New Game</button>
+              <button type="button" class="btn btn-secondary btn-block" id="btn-restart-game">Restart Game</button>
+              <div class="controls-row-2">
+                <button type="button" class="btn btn-soft" id="btn-reset-scores">Reset Scores</button>
+                <button type="button" class="btn btn-soft" id="btn-game-settings">Settings</button>
+              </div>
+              <button type="button" class="btn btn-outline btn-block" id="btn-back-home">Back to Home</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="arena-main">
+          <article class="card board-card">
+            <div class="inline-result hidden" id="inline-result" aria-live="polite">
+              <span id="inline-result-text">Player X Wins!</span>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-show-result-popup">View Summary</button>
+            </div>
+
+            <div class="board-grid" id="game-board" role="grid" aria-label="3 by 3 Tic-Tac-Toe Board">
+              <button type="button" class="cell" data-index="0" aria-label="Row 1, Column 1"></button>
+              <button type="button" class="cell" data-index="1" aria-label="Row 1, Column 2"></button>
+              <button type="button" class="cell" data-index="2" aria-label="Row 1, Column 3"></button>
+              <button type="button" class="cell" data-index="3" aria-label="Row 2, Column 1"></button>
+              <button type="button" class="cell" data-index="4" aria-label="Row 2, Column 2"></button>
+              <button type="button" class="cell" data-index="5" aria-label="Row 2, Column 3"></button>
+              <button type="button" class="cell" data-index="6" aria-label="Row 3, Column 1"></button>
+              <button type="button" class="cell" data-index="7" aria-label="Row 3, Column 2"></button>
+              <button type="button" class="cell" data-index="8" aria-label="Row 3, Column 3"></button>
+            </div>
+          </article>
+
+          <article class="card history-card" id="history-section">
+            <div class="history-header">
+              <h3>Match History</h3>
+              <button type="button" class="btn btn-sm btn-soft" id="btn-clear-history">Clear History</button>
+            </div>
+            <div class="history-list" id="history-list">
+              <p class="empty-history">No matches played yet. Start a round to record history!</p>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h2 id="settings-title">Game Settings &amp; Profiles</h2>
+        <button type="button" class="icon-btn icon-btn-light" id="btn-close-settings" aria-label="Close Settings">✕</button>
+      </div>
+
+      <form id="settings-form" class="settings-form">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="input-p1-name">Player 1 Name</label>
+            <input type="text" id="input-p1-name" maxlength="16" placeholder="Player 1" required />
+          </div>
+          <div class="form-field" id="field-p2-name">
+            <label for="input-p2-name">Player 2 Name</label>
+            <input type="text" id="input-p2-name" maxlength="16" placeholder="Player 2" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Select Game Mode</label>
+          <div class="segmented-control">
+            <button type="button" class="seg-btn active" data-setting-mode="ai">Single Player (AI)</button>
+            <button type="button" class="seg-btn" data-setting-mode="pvp">Two Player</button>
+          </div>
+        </div>
+
+        <div class="form-field" id="settings-diff-field">
+          <label>Computer Difficulty</label>
+          <div class="segmented-control">
+            <button type="button" class="seg-btn" data-setting-diff="easy">Easy</button>
+            <button type="button" class="seg-btn active" data-setting-diff="medium">Medium</button>
+            <button type="button" class="seg-btn" data-setting-diff="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Your Mark / Player 1 Mark</label>
+          <div class="segmented-control">
+            <button type="button" class="seg-btn active" data-setting-symbol="X">X (Navy) · First</button>
+            <button type="button" class="seg-btn" data-setting-symbol="O">O (Gold) · Second</button>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-row" for="toggle-sound-check">
+            <span>Sound Effects</span>
+            <input type="checkbox" id="toggle-sound-check" checked />
+          </label>
+          <label class="toggle-row" for="toggle-dark-check">
+            <span>Dark Mode Theme</span>
+            <input type="checkbox" id="toggle-dark-check" />
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-soft" id="btn-cancel-settings">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card card result-modal-card">
+      <div class="result-badge" id="result-badge">★</div>
+      <h2 id="result-title">Player X Wins!</h2>
+      <p id="result-subtitle" class="muted">Three in a row! Outstanding play.</p>
+
+      <div class="result-stats-row">
+        <div class="stat-pill stat-x">
+          <span class="stat-label" id="res-label-x">Player X</span>
+          <strong class="text-x" id="res-score-x">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Draws</span>
+          <strong id="res-score-draw">0</strong>
+        </div>
+        <div class="stat-pill stat-o">
+          <span class="stat-label" id="res-label-o">Player O</span>
+          <strong class="text-o" id="res-score-o">0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary btn-block" id="btn-modal-play-again">Play Again</button>
+        <div class="controls-row-2">
+          <button type="button" class="btn btn-soft" id="btn-modal-view-board">View Board</button>
+          <button type="button" class="btn btn-soft" id="btn-modal-home">Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card card confirm-modal-card">
+      <h2 id="confirm-title">Restart Game?</h2>
+      <p id="confirm-message" class="muted">Are you sure you want to clear the current board?</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft" id="btn-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "TIC TAC TOE – Ultimate Gaming App",
+  "description": "Cross-platform Tic-Tac-Toe gaming application for Web and Android (React Native + Expo) featuring Minimax AI, Two-Player mode, custom profiles, live scoreboards, sound effects, and match history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

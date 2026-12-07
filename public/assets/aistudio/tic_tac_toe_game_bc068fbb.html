@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIC TAC TOE — Challenge Your Friends!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-x': '#172B4D',
+        'player-x-tint': '#EDF0FF',
+        'player-o': '#937231',
+        'player-o-tint': '#FFEFD7',
+        'champagne-gold': '#C6A15B',
+        'navy-surface': '#172B4D',
+        'ivory-bg': '#F8F6F0',
+        'light-primary': '#172B4D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D3052',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#C6A15B',
+        'light-on-secondary': '#172B4D',
+        'light-secondary-container': '#C6A15B',
+        'light-on-secondary-container': '#172B4D',
+        'light-tertiary': '#34476A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4C5E83',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F6F0',
+        'light-on-background': '#263244',
+        'light-surface': '#F8F6F0',
+        'light-surface-dim': '#ECE8DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F6F0',
+        'light-surface-container': '#F2EFE7',
+        'light-surface-container-high': '#ECE8DF',
+        'light-surface-container-highest': '#E8E5DE',
+        'light-on-surface': '#263244',
+        'light-surface-variant': '#E8E5DE',
+        'light-on-surface-variant': '#5A687C',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E8E5DE',
+        'light-inverse-surface': '#172B4D',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#C6A15B',
+        'dark-primary': '#B4C7F1',
+        'dark-on-primary': '#041B3C',
+        'dark-primary-container': '#172B4D',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-secondary': '#E9C178',
+        'dark-on-secondary': '#271900',
+        'dark-secondary-container': '#775A1A',
+        'dark-on-secondary-container': '#FFDEA5',
+        'dark-tertiary': '#98ABD4',
+        'dark-on-tertiary': '#041B3C',
+        'dark-tertiary-container': '#34476A',
+        'dark-on-tertiary-container': '#D7E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1624',
+        'dark-on-background': '#F8F6F0',
+        'dark-surface': '#0E1624',
+        'dark-surface-dim': '#0E1624',
+        'dark-surface-bright': '#1D3052',
+        'dark-surface-container-lowest': '#09101C',
+        'dark-surface-container-low': '#172B4D',
+        'dark-surface-container': '#1D3052',
+        'dark-surface-container-high': '#283D61',
+        'dark-surface-container-highest': '#34476A',
+        'dark-on-surface': '#F8F6F0',
+        'dark-surface-variant': '#34476A',
+        'dark-on-surface-variant': '#B4C7F1',
+        'dark-outline': '#7E91B9',
+        'dark-outline-variant': '#34476A',
+        'dark-inverse-surface': '#F8F6F0',
+        'dark-inverse-on-surface': '#172B4D',
+        'dark-inverse-primary': '#172B4D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'score-mono': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'mark-pop': '220ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'mark-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'mark-pop': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rubik:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes markPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.55);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes winPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes modalEnter {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-mark-pop {
+      animation: markPop 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .animate-win-cell {
+      animation: winPulse 900ms ease-in-out infinite;
+    }
+
+    dialog[open] {
+      animation: modalEnter 250ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(27, 27, 36, 0.58);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-mark-pop,
+      .animate-win-cell,
+      dialog[open] {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-body text-light-on-surface antialiased">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden bg-ivory-bg flex flex-col items-center justify-center px-page-margin py-gutter-lg md:py-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Geometric Background Decorations -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full border-4 border-champagne-gold/25"></div>
+      <div class="absolute -bottom-28 -right-20 w-80 h-80 rounded-full border-4 border-navy-surface/10"></div>
+      <div class="hidden md:flex absolute top-14 right-16 w-20 h-20 rounded-xl bg-navy-surface/5 rotate-12 items-center justify-center">
+        <svg viewBox="0 0 64 64" class="w-10 h-10 text-navy-surface/15" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><line x1="16" y1="16" x2="48" y2="48"></line><line x1="48" y1="16" x2="16" y2="48"></line></svg>
+      </div>
+      <div class="hidden md:flex absolute bottom-16 left-16 w-20 h-20 rounded-full bg-champagne-gold/10 items-center justify-center">
+        <svg viewBox="0 0 64 64" class="w-10 h-10 text-champagne-gold/30" fill="none" stroke="currentColor" stroke-width="8"><circle cx="32" cy="32" r="17"></circle></svg>
+      </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <main class="relative z-10 w-full max-w-4xl flex flex-col gap-gutter-lg">
+
+      <!-- Navy Navbar / Header Banner (30% Navy + 10% Champagne Gold Accent) -->
+      <header class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md bg-navy-surface text-light-on-primary rounded-xl px-gutter-lg py-gutter-md shadow-xl border border-champagne-gold/30">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO3enEjpzaefk8raAgAXA8K7LiJL5stpm1BPXKpXl3JKE6vneueIQ_fxTeqbgZcDy09Av71UkWp50oBd4jwWC5OhX1FEtOeaOtAR0uQ9A5-RYBYUCaOoZqtpoGJoSXlmdawDtRqqgUXjOTozy0ffbBcuyjj-_89gPsPFE1W39LsjHnuL0Xwe5WnIt8xIyugop8gLe3oMi4K1m798idiswENvFmTImCreM582cRLTYi6OKWxykvqKJ3hI2Y" alt="Tic-Tac-Toe game icon" class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg shadow-md object-cover shrink-0 ring-2 ring-champagne-gold/60">
+          <div class="flex flex-col">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary tracking-tight">TIC TAC TOE</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-champagne-gold">Challenge Your Friends!</p>
+          </div>
+        </div>
+
+        <!-- Current Player Turn Indicator -->
+        <div class="flex items-center gap-gutter-sm">
+          <span id="turn-indicator" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" aria-live="polite" class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-player-x-tint text-player-x border border-player-x/30 shadow-sm transition-colors duration-state-change ease-state-change">
+            <span id="turn-dot" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2.5 h-2.5 rounded-full bg-player-x"></span>
+            <span id="turn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Player X&#39;s Turn</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Responsive Two-Column Stage on Desktop, Stacked on Mobile/Tablet -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left / Top Column: Scoreboard & Controls -->
+        <section aria-label="Scoreboard and Game Controls" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Scoreboard Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-xl p-gutter-lg shadow-xl border border-light-outline-variant/40 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">leaderboard</span>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Scoreboard</h2>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Two-Player Mode</span>
+            </header>
+
+            <!-- Player X, Draws, Player O Grid -->
+            <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+              <!-- Player X Score -->
+              <div id="card-player-x" class="h-full flex flex-col items-center justify-between gap-gutter-xs rounded-lg p-gutter-md bg-player-x-tint border-2 border-player-x shadow-sm transition-all duration-state-change ease-state-change">
+                <span class="font-display text-headline-md text-player-x" data-design-text-token="headline-md">X</span>
+                <span class="font-label text-label-sm text-light-on-surface text-center" data-design-text-token="label-sm">Player X</span>
+                <span id="score-x" class="font-mono text-score-mono text-player-x tabular-nums" data-design-text-token="score-mono">0</span>
+              </div>
+
+              <!-- Draws Counter -->
+              <div id="card-draws" class="h-full flex flex-col items-center justify-between gap-gutter-xs rounded-lg p-gutter-md bg-light-surface-container-low border border-light-outline-variant/60">
+                <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">handshake</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">Draws</span>
+                <span id="score-draw" class="font-mono text-score-mono text-light-on-surface tabular-nums" data-design-text-token="score-mono">0</span>
+              </div>
+
+              <!-- Player O Score -->
+              <div id="card-player-o" class="h-full flex flex-col items-center justify-between gap-gutter-xs rounded-lg p-gutter-md bg-player-o-tint border-2 border-transparent transition-all duration-state-change ease-state-change">
+                <span class="font-display text-headline-md text-player-o" data-design-text-token="headline-md">O</span>
+                <span class="font-label text-label-sm text-light-on-surface text-center" data-design-text-token="label-sm">Player O</span>
+                <span id="score-o" class="font-mono text-score-mono text-player-o tabular-nums" data-design-text-token="score-mono">0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Game Controls Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest text-light-on-surface rounded-xl p-gutter-lg shadow-xl border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-md flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">sports_esports</span>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Game Controls</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Take turns placing X and O. Three in a row wins the round!
+              </p>
+            </header>
+
+            <footer class="flex flex-col gap-gutter-sm">
+              <button id="btn-new-game" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">New Game</span>
+              </button>
+
+              <div class="grid grid-cols-1 gap-gutter-sm">
+                <button id="btn-restart" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-secondary text-light-on-secondary shadow-md hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Restart Game</span>
+                </button>
+
+                <button id="btn-reset-scores" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restart_alt</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset Scores</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Right / Bottom Column: 3x3 Game Board Card -->
+        <section aria-label="Tic-Tac-Toe Game Board" class="lg:col-span-7 flex flex-col">
+          <article data-component-id="card-board" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest text-light-on-surface rounded-xl p-gutter-lg sm:p-gutter-xl shadow-2xl border border-light-outline-variant/40 flex flex-col items-center justify-center gap-gutter-md">
+            <!-- Inline Result Banner (visible when round ends, even after closing popup) -->
+            <div id="inline-result" aria-live="polite" class="hidden w-full max-w-md items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <span id="inline-result-icon" class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">emoji_events</span>
+              <span id="inline-result-text" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Player X Wins!</span>
+            </div>
+
+            <!-- 3x3 Square Grid -->
+            <div id="game-board" role="grid" aria-label="3 by 3 Tic-Tac-Toe board" class="w-full max-w-md grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md p-gutter-sm sm:p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant/50">
+              <button type="button" data-cell-index="0" aria-label="Row 1, Column 1" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="1" aria-label="Row 1, Column 2" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="2" aria-label="Row 1, Column 3" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="3" aria-label="Row 2, Column 1" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="4" aria-label="Row 2, Column 2" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="5" aria-label="Row 2, Column 3" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="6" aria-label="Row 3, Column 1" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="7" aria-label="Row 3, Column 2" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+              <button type="button" data-cell-index="8" aria-label="Row 3, Column 3" class="board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"></button>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Game Result Popup Modal -->
+    <dialog id="result-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="result-modal-title" aria-describedby="result-modal-desc" class="bg-light-surface-container-lowest text-light-on-surface rounded-xl p-gutter-lg shadow-2xl max-w-sm w-full border border-light-outline-variant/40">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div id="result-badge-icon" class="w-12 h-12 rounded-lg bg-player-x-tint text-player-x flex items-center justify-center shrink-0">
+            <span id="result-symbol" class="material-symbols-outlined text-headline-lg" aria-hidden="true">emoji_events</span>
+          </div>
+          <div>
+            <h2 id="result-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Player X Wins!</h2>
+            <p id="result-modal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Three in a row! Great match.</p>
+          </div>
+        </div>
+        <button id="btn-close-modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="btn-view-board" type="button" class="px-gutter-md py-2.5 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">View Board</span>
+        </button>
+        <button id="btn-modal-new-game" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">New Game</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const WINNING_COMBOS = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+      ];
+
+      let board = Array(9).fill(null);
+      let currentPlayer = 'X';
+      let gameActive = true;
+      let scores = { X: 0, O: 0, draw: 0 };
+
+      const cells = document.querySelectorAll('.board-cell');
+      const turnIndicator = document.getElementById('turn-indicator');
+      const turnDot = document.getElementById('turn-dot');
+      const turnLabel = document.getElementById('turn-label');
+      const scoreXEl = document.getElementById('score-x');
+      const scoreOEl = document.getElementById('score-o');
+      const scoreDrawEl = document.getElementById('score-draw');
+      const cardPlayerX = document.getElementById('card-player-x');
+      const cardPlayerO = document.getElementById('card-player-o');
+
+      const inlineResult = document.getElementById('inline-result');
+      const inlineResultIcon = document.getElementById('inline-result-icon');
+      const inlineResultText = document.getElementById('inline-result-text');
+
+      const resultModal = document.getElementById('result-modal');
+      const resultModalTitle = document.getElementById('result-modal-title');
+      const resultModalDesc = document.getElementById('result-modal-desc');
+      const resultBadgeIcon = document.getElementById('result-badge-icon');
+      const resultSymbol = document.getElementById('result-symbol');
+
+      const btnNewGame = document.getElementById('btn-new-game');
+      const btnRestart = document.getElementById('btn-restart');
+      const btnResetScores = document.getElementById('btn-reset-scores');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const btnViewBoard = document.getElementById('btn-view-board');
+      const btnModalNewGame = document.getElementById('btn-modal-new-game');
+
+      function createMarkSVG(player) {
+        if (player === 'X') {
+          return '<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14 text-player-x animate-mark-pop" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><line x1="16" y1="16" x2="48" y2="48"/><line x1="48" y1="16" x2="16" y2="48"/></svg>';
+        }
+        return '<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14 text-player-o animate-mark-pop" fill="none" stroke="currentColor" stroke-width="8" aria-hidden="true"><circle cx="32" cy="32" r="17"/></svg>';
+      }
+
+      function updateTurnUI() {
+        if (!gameActive) return;
+
+        if (currentPlayer === 'X') {
+          turnIndicator.className = 'inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-player-x-tint text-player-x border border-player-x/30 shadow-sm transition-colors duration-state-change ease-state-change';
+          turnDot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-player-x';
+          turnLabel.textContent = "Player X's Turn";
+          cardPlayerX.classList.add('border-player-x', 'shadow-sm');
+          cardPlayerX.classList.remove('border-transparent');
+          cardPlayerO.classList.add('border-transparent');
+          cardPlayerO.classList.remove('border-player-o', 'shadow-sm');
+        } else {
+          turnIndicator.className = 'inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-player-o-tint text-player-o border border-player-o/30 shadow-sm transition-colors duration-state-change ease-state-change';
+          turnDot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-player-o';
+          turnLabel.textContent = "Player O's Turn";
+          cardPlayerO.classList.add('border-player-o', 'shadow-sm');
+          cardPlayerO.classList.remove('border-transparent');
+          cardPlayerX.classList.add('border-transparent');
+          cardPlayerX.classList.remove('border-player-x', 'shadow-sm');
+        }
+
+        cells.forEach(function (cell, idx) {
+          if (!board[idx]) {
+            cell.classList.remove('hover:bg-player-x-tint/60', 'hover:bg-player-o-tint/60');
+            cell.classList.add(currentPlayer === 'X' ? 'hover:bg-player-x-tint/60' : 'hover:bg-player-o-tint/60');
+          }
+        });
+      }
+
+      function updateScoreboard() {
+        scoreXEl.textContent = String(scores.X);
+        scoreOEl.textContent = String(scores.O);
+        scoreDrawEl.textContent = String(scores.draw);
+      }
+
+      function showResult(outcome, winningCombo) {
+        gameActive = false;
+
+        if (outcome === 'X' || outcome === 'O') {
+          const message = outcome === 'X' ? 'Player X Wins!' : 'Player O Wins!';
+          const tintBg = outcome === 'X' ? 'bg-player-x-tint' : 'bg-player-o-tint';
+          const textClr = outcome === 'X' ? 'text-player-x' : 'text-player-o';
+          const borderClr = outcome === 'X' ? 'border-player-x' : 'border-player-o';
+
+          winningCombo.forEach(function (index) {
+            const winCell = cells[index];
+            winCell.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant/60');
+            winCell.classList.add(tintBg, borderClr, 'border-2', 'shadow-md', 'animate-win-cell');
+          });
+
+          inlineResult.classList.remove('hidden');
+          inlineResult.classList.add('flex');
+          inlineResultIcon.textContent = 'emoji_events';
+          inlineResultIcon.className = 'material-symbols-outlined text-title-lg ' + textClr;
+          inlineResultText.textContent = message;
+
+          resultBadgeIcon.className = 'w-12 h-12 rounded-lg flex items-center justify-center shrink-0 ' + tintBg + ' ' + textClr;
+          resultSymbol.textContent = 'emoji_events';
+          resultModalTitle.textContent = message;
+          resultModalDesc.textContent = 'Three in a row! Ready for the next round?';
+        } else {
+          inlineResult.classList.remove('hidden');
+          inlineResult.classList.add('flex');
+          inlineResultIcon.textContent = 'handshake';
+          inlineResultIcon.className = 'material-symbols-outlined text-title-lg text-light-on-surface-variant';
+          inlineResultText.textContent = "It's a Draw!";
+
+          resultBadgeIcon.className = 'w-12 h-12 rounded-lg flex items-center justify-center shrink-0 bg-light-surface-container text-light-on-surface-variant';
+          resultSymbol.textContent = 'handshake';
+          resultModalTitle.textContent = "It's a Draw!";
+          resultModalDesc.textContent = 'Well played by both sides! Play again to break the tie.';
+        }
+
+        if (typeof resultModal.showModal === 'function') {
+          resultModal.showModal();
+        }
+      }
+
+      function checkResult() {
+        for (let i = 0; i < WINNING_COMBOS.length; i++) {
+          const combo = WINNING_COMBOS[i];
+          const a = board[combo[0]];
+          const b = board[combo[1]];
+          const c = board[combo[2]];
+          if (a && a === b && a === c) {
+            scores[a] += 1;
+            updateScoreboard();
+            showResult(a, combo);
+            return;
+          }
+        }
+
+        if (board.every(function (cell) { return cell !== null; })) {
+          scores.draw += 1;
+          updateScoreboard();
+          showResult('draw', null);
+          return;
+        }
+
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        updateTurnUI();
+      }
+
+      function handleCellClick(event) {
+        const cell = event.currentTarget;
+        const index = Number(cell.getAttribute('data-cell-index'));
+        if (!gameActive || board[index] !== null) return;
+
+        board[index] = currentPlayer;
+        cell.innerHTML = createMarkSVG(currentPlayer);
+        cell.setAttribute('aria-label', cell.getAttribute('aria-label') + ', ' + currentPlayer);
+        cell.classList.remove('cursor-pointer', 'hover:shadow-md', 'hover:-translate-y-0.5', 'hover:bg-player-x-tint/60', 'hover:bg-player-o-tint/60');
+        cell.classList.add('cursor-default');
+
+        checkResult();
+      }
+
+      function resetBoard(startingPlayer) {
+        board = Array(9).fill(null);
+        currentPlayer = startingPlayer || 'X';
+        gameActive = true;
+
+        inlineResult.classList.add('hidden');
+        inlineResult.classList.remove('flex');
+
+        if (resultModal.open) {
+          resultModal.close();
+        }
+
+        cells.forEach(function (cell, idx) {
+          const row = Math.floor(idx / 3) + 1;
+          const col = (idx % 3) + 1;
+          cell.innerHTML = '';
+          cell.setAttribute('aria-label', 'Row ' + row + ', Column ' + col);
+          cell.className = 'board-cell aspect-square rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:bg-player-x-tint/60 active:translate-y-0 transition-transform duration-state-change ease-state-change flex items-center justify-center cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        });
+
+        updateTurnUI();
+      }
+
+      cells.forEach(function (cell) {
+        cell.addEventListener('click', handleCellClick);
+      });
+
+      btnNewGame.addEventListener('click', function () {
+        resetBoard('X');
+      });
+
+      btnRestart.addEventListener('click', function () {
+        resetBoard('X');
+      });
+
+      btnResetScores.addEventListener('click', function () {
+        scores = { X: 0, O: 0, draw: 0 };
+        updateScoreboard();
+        resetBoard('X');
+      });
+
+      btnCloseModal.addEventListener('click', function () {
+        resultModal.close();
+      });
+
+      btnViewBoard.addEventListener('click', function () {
+        resultModal.close();
+      });
+
+      btnModalNewGame.addEventListener('click', function () {
+        resetBoard('X');
+      });
+
+      updateTurnUI();
+    })();
+  </script>
+
+
+</body></html>

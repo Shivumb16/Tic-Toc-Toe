@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F8F6F0;
+    color: #263244;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: #0E1624;
+    color: #F8F6F0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Rubik', sans-serif;
+  }
+
+  .font-score {
+    font-family: 'Spline Sans Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes winCellPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.animate-win-cell {
+  animation: winCellPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-win-cell {
+    animation: none;
+  }
+}
