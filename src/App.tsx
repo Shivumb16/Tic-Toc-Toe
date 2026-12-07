@@ -85,14 +85,6 @@ export default function App() {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resultModalOpen, setResultModalOpen] = useState(false);
-  const [historyTab, setHistoryTab] = useState<'session' | 'global'>('session');
-  const [globalLeaderboard, setGlobalLeaderboard] = useState<{
-    totals: { X: number; O: number; draw: number; totalGames: number };
-    matches: MatchHistoryItem[];
-  }>({
-    totals: { X: 0, O: 0, draw: 0, totalGames: 0 },
-    matches: [],
-  });
   const [confirmDialog, setConfirmDialog] = useState<{
     open: boolean;
     title: string;
@@ -133,21 +125,7 @@ export default function App() {
   }, [persisted]);
 
   useEffect(() => {
-    let active = true;
-    fetch('/api/leaderboard')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data || !data.totals || !Array.isArray(data.matches)) return;
-        setGlobalLeaderboard({
-          totals: data.totals,
-          matches: data.matches,
-        });
-      })
-      .catch(() => {
-        // Offline or static-only mode fallback
-      });
     return () => {
-      active = false;
       if (aiTimerRef.current) window.clearTimeout(aiTimerRef.current);
       if (resultTimerRef.current) window.clearTimeout(resultTimerRef.current);
     };
@@ -214,30 +192,6 @@ export default function App() {
         },
         history: [newEntry, ...prev.history].slice(0, 25),
       }));
-
-      fetch('/api/matches', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: activeConfig.mode,
-          difficulty: activeConfig.difficulty,
-          winner: result.winner ?? 'draw',
-          playerXName: names.X,
-          playerOName: names.O,
-          moves: movesCount,
-        }),
-      })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data || !data.totals || !Array.isArray(data.matches)) return;
-          setGlobalLeaderboard({
-            totals: data.totals,
-            matches: data.matches,
-          });
-        })
-        .catch(() => {
-          // Graceful offline fallback
-        });
 
       if (resultTimerRef.current) window.clearTimeout(resultTimerRef.current);
       resultTimerRef.current = window.setTimeout(() => {
@@ -930,46 +884,11 @@ export default function App() {
                 ref={historyRef}
                 className="rounded-2xl border border-[#E8E5DE] bg-white p-6 shadow-xl dark:border-[#34476A] dark:bg-[#172B4D]"
               >
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <h2 className="font-display text-base font-bold text-[#263244] dark:text-[#F8F6F0]">
-                      Match History
-                    </h2>
-                    <div
-                      role="tablist"
-                      aria-label="Match History Scope"
-                      className="flex rounded-lg bg-[#F2EFE7] p-1 dark:bg-[#0E1624]"
-                    >
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={historyTab === 'session'}
-                        onClick={() => setHistoryTab('session')}
-                        className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${
-                          historyTab === 'session'
-                            ? 'bg-white text-[#172B4D] shadow-xs dark:bg-[#1D3052] dark:text-[#E9C178]'
-                            : 'text-[#5A687C] hover:text-[#263244] dark:text-[#98ABD4] dark:hover:text-white'
-                        }`}
-                      >
-                        Your Session ({persisted.history.length})
-                      </button>
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={historyTab === 'global'}
-                        onClick={() => setHistoryTab('global')}
-                        className={`rounded-md px-2.5 py-1 text-xs font-bold transition-colors ${
-                          historyTab === 'global'
-                            ? 'bg-white text-[#172B4D] shadow-xs dark:bg-[#1D3052] dark:text-[#E9C178]'
-                            : 'text-[#5A687C] hover:text-[#263244] dark:text-[#98ABD4] dark:hover:text-white'
-                        }`}
-                      >
-                        Global Arena ({globalLeaderboard.totals.totalGames})
-                      </button>
-                    </div>
-                  </div>
-
-                  {historyTab === 'session' && persisted.history.length > 0 && (
+                <div className="mb-4 flex items-center justify-between">
+                  <h2 className="font-display text-base font-bold text-[#263244] dark:text-[#F8F6F0]">
+                    Match History
+                  </h2>
+                  {persisted.history.length > 0 && (
                     <button
                       type="button"
                       onClick={() => {
@@ -988,63 +907,40 @@ export default function App() {
                   )}
                 </div>
 
-                {historyTab === 'global' && globalLeaderboard.totals.totalGames > 0 && (
-                  <div className="mb-3 grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="rounded-lg bg-[#EDF0FF] px-2 py-2 font-bold text-[#172B4D] dark:bg-[#1D3052] dark:text-[#B4C7F1]">
-                      X Wins: <span className="font-score">{globalLeaderboard.totals.X}</span>
-                    </div>
-                    <div className="rounded-lg bg-[#F2EFE7] px-2 py-2 font-bold text-[#5A687C] dark:bg-[#0E1624] dark:text-[#98ABD4]">
-                      Draws: <span className="font-score">{globalLeaderboard.totals.draw}</span>
-                    </div>
-                    <div className="rounded-lg bg-[#FFEFD7] px-2 py-2 font-bold text-[#937231] dark:bg-[#3A2D15] dark:text-[#E9C178]">
-                      O Wins: <span className="font-score">{globalLeaderboard.totals.O}</span>
-                    </div>
+                {persisted.history.length === 0 ? (
+                  <p className="py-4 text-center text-sm text-[#5A687C] dark:text-[#B4C7F1]">
+                    No matches played yet. Complete a round to record history.
+                  </p>
+                ) : (
+                  <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
+                    {persisted.history.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-4 rounded-xl border border-[#E8E5DE] bg-[#F8F6F0] px-4 py-3 dark:border-[#34476A] dark:bg-[#0E1624]"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[#263244] dark:text-[#F8F6F0]">
+                            {item.summary}
+                          </p>
+                          <p className="text-xs text-[#5A687C] dark:text-[#98ABD4]">
+                            {item.modeLabel} · {item.moves} moves · {item.time}
+                          </p>
+                        </div>
+                        <span
+                          className={`whitespace-nowrap shrink-0 text-xs font-bold ${
+                            item.winner === 'X'
+                              ? 'text-[#172B4D] dark:text-[#B4C7F1]'
+                              : item.winner === 'O'
+                                ? 'text-[#937231] dark:text-[#E9C178]'
+                                : 'text-[#5A687C] dark:text-[#98ABD4]'
+                          }`}
+                        >
+                          {item.outcomeLabel}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 )}
-
-                {(() => {
-                  const items =
-                    historyTab === 'session' ? persisted.history : globalLeaderboard.matches;
-                  if (items.length === 0) {
-                    return (
-                      <p className="py-4 text-center text-sm text-[#5A687C] dark:text-[#B4C7F1]">
-                        {historyTab === 'session'
-                          ? 'No matches played yet. Complete a round to record history.'
-                          : 'No global matches recorded yet. Finish a round to set the first score.'}
-                      </p>
-                    );
-                  }
-                  return (
-                    <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
-                      {items.map((item) => (
-                        <div
-                          key={`${historyTab}-${item.id}`}
-                          className="flex items-center justify-between gap-4 rounded-xl border border-[#E8E5DE] bg-[#F8F6F0] px-4 py-3 dark:border-[#34476A] dark:bg-[#0E1624]"
-                        >
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-[#263244] dark:text-[#F8F6F0]">
-                              {item.summary}
-                            </p>
-                            <p className="text-xs text-[#5A687C] dark:text-[#98ABD4]">
-                              {item.modeLabel} · {item.moves} moves · {item.time}
-                            </p>
-                          </div>
-                          <span
-                            className={`whitespace-nowrap shrink-0 text-xs font-bold ${
-                              item.winner === 'X'
-                                ? 'text-[#172B4D] dark:text-[#B4C7F1]'
-                                : item.winner === 'O'
-                                  ? 'text-[#937231] dark:text-[#E9C178]'
-                                  : 'text-[#5A687C] dark:text-[#98ABD4]'
-                            }`}
-                          >
-                            {item.outcomeLabel}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  );
-                })()}
               </article>
             </section>
           </main>
